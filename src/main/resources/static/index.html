@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraCart — Online Tech Marketplace</title>
+  <link rel="stylesheet" href="/css/style.css?v=7" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="/index.html" class="brand">
+        Aura<span class="brand-accent">Cart</span>
+      </a>
+
+      <div class="deliver-pill">
+        Deliver to
+        <strong>India • Express</strong>
+      </div>
+
+      <form id="searchForm" class="search-box">
+        <select id="searchCategorySelect" aria-label="Department">
+          <option value="All">All Departments</option>
+          <option value="Audio">Audio</option>
+          <option value="Wearables">Wearables</option>
+          <option value="Workspace">Workspace</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Smart Home">Smart Home</option>
+          <option value="Gaming">Gaming</option>
+          <option value="Creator">Creator</option>
+          <option value="Wellness">Wellness</option>
+        </select>
+        <input id="searchInput" type="search" placeholder="Search curated tech products across collections..." />
+        <button class="search-submit" type="submit">Search</button>
+      </form>
+
+      <nav class="nav-links">
+        <a href="/orders.html">
+          <span class="nav-small">Returns</span>
+          <strong>&amp; Orders</strong>
+        </a>
+        <a href="/admin.html">
+          <span class="nav-small">Manage</span>
+          <strong>Admin</strong>
+        </a>
+        <button id="openCartBtn" class="btn-cart-nav" type="button">
+          🛒 Cart <span id="cartCount" class="cart-badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow">Curated Tech Catalog Live in MySQL</span>
+          <h1>Shop Curated Tech Collections</h1>
+          <p>
+            Browse Audio Studio, Smart Wearables, Desk &amp; Workspace, Gaming Gear, Creator Studio,
+            and more — with instant SQL pagination and real-time inventory.
+          </p>
+          <a href="#catalog" class="btn btn-primary">Shop Today's Deals</a>
+        </div>
+        <div class="hero-art">
+          <img src="/images/hero-banner.jpg" alt="AuraCart tech deals banner" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="catalog" class="container market-layout">
+    <aside class="sidebar">
+      <h3>Department</h3>
+      <div id="categoryPills" class="sidebar-list">
+        <button class="pill active" data-category="All" type="button">All Departments</button>
+        <button class="pill" data-category="Audio" type="button">Audio</button>
+        <button class="pill" data-category="Wearables" type="button">Wearables</button>
+        <button class="pill" data-category="Workspace" type="button">Workspace</button>
+        <button class="pill" data-category="Accessories" type="button">Accessories</button>
+        <button class="pill" data-category="Smart Home" type="button">Smart Home</button>
+        <button class="pill" data-category="Gaming" type="button">Gaming</button>
+        <button class="pill" data-category="Creator" type="button">Creator</button>
+        <button class="pill" data-category="Wellness" type="button">Wellness</button>
+      </div>
+
+      <h3>Items Per Page</h3>
+      <select id="pageSizeSelect" style="width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:4px;">
+        <option value="24">24 per page</option>
+        <option value="48" selected>48 per page (Dense)</option>
+        <option value="60">60 per page</option>
+      </select>
+    </aside>
+
+    <section>
+      <div class="results-bar">
+        <span id="resultCount">Loading products...</span>
+        <span id="activeFilterLabel" style="color:var(--amazon-blue);font-weight:600;">All Collections</span>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+
+      <div id="paginationBar" class="pagination-bar">
+        <button id="prevPageBtn" class="btn btn-outline" type="button">← Previous</button>
+        <span id="pageInfo" class="page-info">Page 1 of 1</span>
+        <button id="nextPageBtn" class="btn btn-outline" type="button">Next →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Backdrop & Slide-Over Drawer -->
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="cartDrawer" class="drawer" aria-label="Shopping Cart">
+    <div class="drawer-head">
+      <h2>Shopping Cart</h2>
+      <button id="closeCartBtn" class="btn btn-outline" type="button">Close</button>
+    </div>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;font-weight:700;font-size:1.05rem;">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+
+      <form id="checkoutForm">
+        <div id="checkoutAlert"></div>
+        <div class="field">
+          <label for="customerName">Full Name</label>
+          <input id="customerName" type="text" required placeholder="Alex Morgan" />
+        </div>
+        <div class="field">
+          <label for="customerEmail">Email Address</label>
+          <input id="customerEmail" type="email" required placeholder="alex@example.com" />
+        </div>
+        <div class="field">
+          <label for="shippingAddress">Shipping Address</label>
+          <input id="shippingAddress" type="text" required placeholder="221B Baker Street, Bengaluru" />
+        </div>
+        <button id="placeOrderBtn" class="btn btn-primary" style="width:100%;" type="submit">
+          Proceed to Checkout
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+        <button id="closeModalBtn" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <div id="modalBody" class="modal-grid"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js?v=5"></script>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Inventory — AuraCart</title>
+  <link rel="stylesheet" href="/css/style.css?v=4" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="/index.html" class="brand">
+        Aura<span class="brand-accent">Cart</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Shop</a>
+        <a href="/orders.html">Orders</a>
+        <a href="/admin.html" class="active">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="panel">
+      <h1 id="formHeading" style="margin-bottom:14px;">Add New Product</h1>
+      <div id="adminAlert"></div>
+
+      <form id="productForm">
+        <input id="productId" type="hidden" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Product Name</label>
+            <input id="name" type="text" required placeholder="Aura Studio Mic" />
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Audio">Audio</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Workspace">Workspace</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Smart Home">Smart Home</option>
+              <option value="Gaming">Gaming</option>
+              <option value="Creator">Creator</option>
+              <option value="Wellness">Wellness</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="collectionName">Collection</label>
+            <select id="collectionName">
+              <option value="Audio Studio">Audio Studio</option>
+              <option value="Smart Wearables">Smart Wearables</option>
+              <option value="Desk &amp; Workspace">Desk &amp; Workspace</option>
+              <option value="Carry &amp; Travel">Carry &amp; Travel</option>
+              <option value="Charging &amp; Power">Charging &amp; Power</option>
+              <option value="Smart Home">Smart Home</option>
+              <option value="Gaming Gear">Gaming Gear</option>
+              <option value="Creator Studio">Creator Studio</option>
+              <option value="Mobile Essentials">Mobile Essentials</option>
+              <option value="Wellness &amp; Recovery">Wellness &amp; Recovery</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Price ($)</label>
+            <input id="price" type="number" step="0.01" min="0" required placeholder="129.00" />
+          </div>
+          <div class="field">
+            <label for="stock">Stock</label>
+            <input id="stock" type="number" min="0" required placeholder="15" />
+          </div>
+          <div class="field">
+            <label for="imageUrl">Image Path</label>
+            <input id="imageUrl" type="text" required value="/images/headphones.jpg" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input id="featured" type="checkbox" />
+            Featured item
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" rows="2" required placeholder="Short product summary..."></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button class="btn btn-primary" type="submit">Save Product</button>
+          <button id="resetFormBtn" class="btn btn-outline" type="button">Cancel Edit</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel" style="overflow-x:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <h2>Current Catalog (MySQL)</h2>
+        <select id="adminCollectionFilter" style="padding:8px 12px;border:1px solid var(--border);border-radius:999px;">
+          <option value="All">All Collections</option>
+          <option value="Audio Studio">Audio Studio</option>
+          <option value="Smart Wearables">Smart Wearables</option>
+          <option value="Desk &amp; Workspace">Desk &amp; Workspace</option>
+          <option value="Carry &amp; Travel">Carry &amp; Travel</option>
+          <option value="Charging &amp; Power">Charging &amp; Power</option>
+          <option value="Smart Home">Smart Home</option>
+          <option value="Gaming Gear">Gaming Gear</option>
+          <option value="Creator Studio">Creator Studio</option>
+          <option value="Mobile Essentials">Mobile Essentials</option>
+          <option value="Wellness &amp; Recovery">Wellness &amp; Recovery</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Collection</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody"></tbody>
+      </table>
+      <div class="pagination-bar" style="padding:18px 0 0;">
+        <button id="adminPrevBtn" class="btn btn-outline" type="button">Previous</button>
+        <span id="adminPageInfo" class="page-info">Page 1 of 1</span>
+        <button id="adminNextBtn" class="btn btn-outline" type="button">Next</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

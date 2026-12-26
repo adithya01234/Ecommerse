@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order History — AuraCart</title>
+  <link rel="stylesheet" href="/css/style.css?v=4" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="/index.html" class="brand">
+        Aura<span class="brand-accent">Cart</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/index.html">Shop</a>
+        <a href="/orders.html" class="active">Orders</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="panel">
+      <h1 style="margin-bottom:8px;">Order History</h1>
+      <p style="color:var(--muted);margin-bottom:16px;">
+        Look up orders saved in MySQL by customer email, or leave blank to view all recent orders.
+      </p>
+      <form id="orderSearchForm" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input id="emailSearch" type="email" placeholder="Filter by customer email..." style="flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;" />
+        <button class="btn btn-primary" type="submit">Find Orders</button>
+        <button id="showAllBtn" class="btn btn-outline" type="button">Show All</button>
+      </form>
+    </div>
+
+    <div id="ordersList"></div>
+  </main>
+
+  <script src="/js/orders.js"></script>
+</body>
+</html>
